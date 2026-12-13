@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aniversário do Péricleson • 22 Anos</title>
+  <!-- Open Graph para pré-visualização elegante ao colar o link no WhatsApp -->
+  <meta property="og:title" content="Convite: Aniversário do Péricleson (22 Anos)" />
+  <meta property="og:description" content="Sexta, 18 de Dezembro às 19h • Sede Sucupira, Paulista - PE. Toque para confirmar presença!" />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            navy: {
+              950: '#060A14',
+              900: '#0B1222',
+              800: '#131D35',
+              700: '#1D2B4D',
+            },
+            gold: {
+              300: '#FDE68A',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+            wa: {
+              500: '#25D366',
+              600: '#1EBE5D',
+            }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Garante zero rolagem horizontal e rolagem suave dentro da aba do WhatsApp */
+    html, body {
+      overflow-x: hidden;
+      background-color: #060A14;
+      color: #F8FAFC;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Fundo sutil com brilho dourado e malha festiva */
+    .bg-festive {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(245, 158, 11, 0.09) 0%, transparent 50%);
+    }
+
+    /* Efeito de cartão de vidro escuro */
+    .glass-card {
+      background: rgba(19, 29, 53, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.18);
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Gradiente metálico dourado para texto */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FBBF24 45%, #D97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Canvas de confetes no topo sem bloquear cliques */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+  </style>
+</head>
+
+<body class="bg-festive min-h-screen font-sans antialiased selection:bg-gold-500 selection:text-navy-950">
+  <!-- Canvas para partículas douradas sutis -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast de Notificação (Substitui alert()) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3 w-[90%] max-w-sm">
+    <div id="toast-inner" class="bg-navy-800 border border-gold-400/40 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+      <span id="toast-icon" class="text-gold-400 shrink-0"></span>
+      <span id="toast-text">Mensagem</span>
+    </div>
+  </div>
+
+  <!-- Container Principal Mobile-First -->
+  <main class="relative z-10 max-w-md mx-auto px-4 pt-6 pb-12 flex flex-col gap-5">
+
+    <!-- Cabeçalho / Hero -->
+    <header class="text-center pt-2 pb-1">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-400/30 text-gold-300 text-xs font-semibold tracking-wider uppercase mb-4 animate-float">
+        <svg class="w-3.5 h-3.5 text-gold-400" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <span>Você é meu convidado especial</span>
+      </div>
+
+      <p class="text-slate-400 text-sm font-medium tracking-wide uppercase">Vamos comemorar juntos os</p>
+      <div class="my-1 flex items-center justify-center gap-3">
+        <span class="h-[1px] w-10 bg-gradient-to-r from-transparent to-gold-400/60"></span>
+        <span class="font-serif text-5xl sm:text-6xl font-bold text-gold-gradient">22 Anos</span>
+        <span class="h-[1px] w-10 bg-gradient-to-l from-transparent to-gold-400/60"></span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight mt-1">
+        Aniversário do Péricleson
+      </h1>
+      <p class="text-slate-300/90 text-sm mt-2.5 max-w-xs mx-auto leading-relaxed">
+        Prepare o sorriso e a boa energia! Vai ser uma noite especial para celebrar mais um ano de vida ao lado de quem faz parte da minha história.
+      </p>
+    </header>
+
+    <!-- Contagem Regressiva -->
+    <section aria-label="Contagem regressiva" class="glass-card rounded-3xl p-4">
+      <div class="flex items-center justify-center gap-1.5 mb-3">
+        <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+        <span id="countdown-label" class="text-xs font-semibold uppercase tracking-widest text-gold-300">
+          Contagem Regressiva
+        </span>
+      </div>
+
+      <div id="countdown-grid" class="grid grid-cols-4 gap-2 text-center">
+        <div class="bg-navy-900/90 border border-white/10 rounded-2xl py-2.5 px-1">
+          <div id="cd-days" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mt-0.5">Dias</div>
+        </div>
+        <div class="bg-navy-900/90 border border-white/10 rounded-2xl py-2.5 px-1">
+          <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mt-0.5">Horas</div>
+        </div>
+        <div class="bg-navy-900/90 border border-white/10 rounded-2xl py-2.5 px-1">
+          <div id="cd-minutes" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mt-0.5">Min</div>
+        </div>
+        <div class="bg-navy-900/90 border border-gold-400/30 rounded-2xl py-2.5 px-1">
+          <div id="cd-seconds" class="text-2xl sm:text-3xl font-extrabold text-gold-400 tabular-nums">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-gold-300/80 font-semibold mt-0.5">Seg</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cartão de Data, Horário e Local -->
+    <section aria-label="Informações do evento" class="glass-card rounded-3xl p-5 flex flex-col gap-4">
+      <!-- Data e Horário -->
+      <div class="flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-gold-500/15 border border-gold-400/30 flex items-center justify-center text-gold-400 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-300">Quando</p>
+          <p class="text-base font-bold text-white mt-0.5">Sexta-feira, 18 de Dezembro</p>
+          <p class="text-sm text-slate-300 mt-0.5 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            A partir das <strong class="text-white">19h00</strong> (2026)
+          </p>
+        </div>
+      </div>
+
+      <div class="h-[1px] w-full bg-white/10"></div>
+
+      <!-- Local -->
+      <div class="flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-gold-500/15 border border-gold-400/30 flex items-center justify-center text-gold-400 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-300">Onde</p>
+          <p class="text-base font-bold text-white mt-0.5">Sede Sucupira</p>
+          <p class="text-sm text-slate-300 mt-0.5 leading-snug">
+            R. Vinte e Um de Abril, 313 - Vila Torres Galvão, Paulista - PE, 53402-370
+          </p>
+        </div>
+      </div>
+
+      <!-- Botões de Mapa, Copiar Endereço e Salvar na Agenda -->
+      <div class="grid grid-cols-1 gap-2.5 pt-1">
+        <a
+          href="https://maps.app.goo.gl/Q8AdyjoR3U38HmFMA"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 active:scale-[0.99] text-navy-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition-all"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+            <line x1="9" y1="3" x2="9" y2="18"></line>
+            <line x1="15" y1="6" x2="15" y2="21"></line>
+          </svg>
+          <span>Como Chegar (Google Maps)</span>
+        </a>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            id="btn-copy-address"
+            class="py-3 px-3 rounded-2xl bg-navy-900/90 hover:bg-navy-700 border border-white/15 active:scale-[0.98] text-slate-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"
+          >
+            <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-address-label">Copiar endereço</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-download-ics"
+            class="py-3 px-3 rounded-2xl bg-navy-900/90 hover:bg-navy-700 border border-white/15 active:scale-[0.98] text-slate-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"
+          >
+            <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span>Salvar na agenda</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Interativa de Confirmação de Presença (RSVP via WhatsApp) -->
+    <section aria-label="Confirmação de presença" class="glass-card rounded-3xl p-5">
+      <div class="flex items-center gap-2.5 mb-1">
+        <span class="w-2.5 h-2.5 rounded-full bg-wa-500"></span>
+        <h2 class="text-lg font-bold text-white">Confirmar Presença</h2>
+      </div>
+      <p class="text-xs text-slate-300 mb-4">
+        Preencha abaixo e toque no botão verde para enviar sua resposta direto no meu WhatsApp.
+      </p>
+
+      <form id="rsvp-form" class="flex flex-col gap-3.5" novalidate>
+        <!-- Nome do Convidado -->
+        <div>
+          <label for="guest-name" class="block text-xs font-semibold text-slate-300 mb-1.5">
+            Seu nome completo <span class="text-gold-400">*</span>
+          </label>
+          <input
+            type="text"
+            id="guest-name"
+            name="guest-name"
+            placeholder="Ex: Maria Silva"
+            autocomplete="name"
+            class="w-full px-4 py-3 rounded-2xl bg-navy-950/90 border border-white/15 focus:border-gold-400 focus:outline-none text-white placeholder-slate-500 text-sm transition-colors"
+            required
+          />
+        </div>
+
+        <!-- Seletor Rápido de Presença / Acompanhantes -->
+        <div>
+          <span class="block text-xs font-semibold text-slate-300 mb-1.5">
+            Você vai comparecer?
+          </span>
+          <div class="grid grid-cols-2 gap-2" id="attendance-options">
+            <button
+              type="button"
+              data-value="Vou sozinho(a)"
+              class="attendance-btn active py-2.5 px-3 rounded-xl border text-xs font-semibold text-left transition-all flex items-center gap-2 bg-gold-500/20 border-gold-400 text-white"
+            >
+              <span class="w-2 h-2 rounded-full bg-gold-400 shrink-0"></span>
+              <span>Vou sozinho(a)</span>
+            </button>
+
+            <button
+              type="button"
+              data-value="Vou com +1 acompanhante"
+              class="attendance-btn py-2.5 px-3 rounded-xl border text-xs font-semibold text-left transition-all flex items-center gap-2 bg-navy-950/80 border-white/10 text-slate-300 hover:border-white/25"
+            >
+              <span class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+              <span>+1 acompanhante</span>
+            </button>
+
+            <button
+              type="button"
+              data-value="Vou com +2 acompanhantes"
+              class="attendance-btn py-2.5 px-3 rounded-xl border text-xs font-semibold text-left transition-all flex items-center gap-2 bg-navy-950/80 border-white/10 text-slate-300 hover:border-white/25"
+            >
+              <span class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+              <span>+2 acompanhantes</span>
+            </button>
+
+            <button
+              type="button"
+              data-value="Infelizmente não poderei ir"
+              class="attendance-btn py-2.5 px-3 rounded-xl border text-xs font-semibold text-left transition-all flex items-center gap-2 bg-navy-950/80 border-white/10 text-slate-300 hover:border-white/25"
+            >
+              <span class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+              <span>Não poderei ir</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Recado Opcional -->
+        <div>
+          <label for="guest-note" class="block text-xs font-semibold text-slate-300 mb-1.5">
+            Recado ou nome dos acompanhantes <span class="text-slate-500 font-normal">(opcional)</span>
+          </label>
+          <input
+            type="text"
+            id="guest-note"
+            name="guest-note"
+            placeholder="Ex: Vou levar meu esposo João / Parabéns!"
+            class="w-full px-4 py-3 rounded-2xl bg-navy-950/90 border border-white/15 focus:border-gold-400 focus:outline-none text-white placeholder-slate-500 text-sm transition-colors"
+          />
+        </div>
+
+        <!-- Botão Principal Estilo WhatsApp -->
+        <button
+          type="submit"
+          class="mt-1 w-full py-4 px-5 rounded-2xl bg-wa-500 hover:bg-wa-600 active:scale-[0.98] text-navy-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-wa-500/25 transition-all"
+        >
+          <!-- Ícone WhatsApp SVG -->
+          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+          </svg>
+          <span>Confirmar pelo WhatsApp</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="text-center text-xs text-slate-500 pt-2 pb-4">
+      <p>Aniversário de 22 anos • Péricleson</p>
+      <p class="mt-1">Esperamos você lá! 🎉</p>
+    </footer>
+  </main>
+
+  <!-- Campo oculto auxiliar para cópia em ambientes restritos de WebView -->
+  <textarea id="clipboard-helper" class="sr-only" aria-hidden="true" readonly></textarea>
+
+  <script>
+    /**
+     * Configurações principais do evento
+     */
+    const EVENT_CONFIG = {
+      phone: '5581985786948',
+      title: 'Aniversário do Péricleson (22 Anos)',
+      targetDateISO: '2026-12-18T19:00:00-03:00',
+      locationName: 'Sede Sucupira',
+      fullAddress: 'Sede Sucupira - R. Vinte e Um de Abril, 313 - Vila Torres Galvão, Paulista - PE, 53402-370',
+      mapsUrl: 'https://maps.app.goo.gl/Q8AdyjoR3U38HmFMA'
+    };
+
+    /**
+     * Sistema de Toast Notification (substitui alert())
+     */
+    let toastTimeout = null;
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      const toastIcon = document.getElementById('toast-icon');
+
+      toastText.textContent = message;
+
+      if (type === 'error') {
+        toastIcon.innerHTML = `<svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+      } else {
+        toastIcon.innerHTML = `<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      }
+
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 3200);
+    }
+
+    /**
+     * 1. Contagem Regressiva em Tempo Real
+     */
+    function initCountdown() {
+      const targetTime = new Date(EVENT_CONFIG.targetDateISO).getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+      const elLabel = document.getElementById('countdown-label');
+
+      function updateTimer() {
+        const now = Date.now();
+        const diff = targetTime - now;
+
+        if (diff <= 0) {
+          elDays.textContent = '00';
+          elHours.textContent = '00';
+          elMinutes.textContent = '00';
+          elSeconds.textContent = '00';
+          elLabel.textContent = 'A festa já começou! 🎉';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        elDays.textContent = String(days).padStart(2, '0');
+        elHours.textContent = String(hours).padStart(2, '0');
+        elMinutes.textContent = String(minutes).padStart(2, '0');
+        elSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+
+    /**
+     * 2. Copiar Endereço Completo (compatível com WebView do WhatsApp)
+     */
+    function initCopyAddress() {
+      const btnCopy = document.getElementById('btn-copy-address');
+      const labelCopy = document.getElementById('copy-address-label');
+      const helper = document.getElementById('clipboard-helper');
+
+      btnCopy.addEventListener('click', () => {
+        try {
+          helper.value = EVENT_CONFIG.fullAddress;
+          helper.select();
+          helper.setSelectionRange(0, 99999);
+          const success = document.execCommand('copy');
+
+          if (success) {
+            labelCopy.textContent = 'Endereço copiado!';
+            showToast('Endereço copiado para a área de transferência!');
+            setTimeout(() => {
+              labelCopy.textContent = 'Copiar endereço';
+            }, 2500);
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EVENT_CONFIG.fullAddress).then(() => {
+              labelCopy.textContent = 'Endereço copiado!';
+              showToast('Endereço copiado!');
+              setTimeout(() => {
+                labelCopy.textContent = 'Copiar endereço';
+              }, 2500);
+            });
+          }
+        } catch (err) {
+          showToast('Não foi possível copiar automaticamente.', 'error');
+        }
+      });
+    }
+
+    /**
+     * 3. Gerar e Baixar Arquivo .ICS (Adicionar ao Calendário)
+     */
+    function initCalendarDownload() {
+      const btnIcs = document.getElementById('btn-download-ics');
+
+      btnIcs.addEventListener('click', () => {
+        try {
+          // 18/12/2026 das 19:00 às 23:59 no fuso America/Recife (-03:00) -> UTC: 22:00 até 02:59 do dia 19
+          const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Convite Digital//Aniversario Pericleson//PT',
+            'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH',
+            'BEGIN:VEVENT',
+            'UID:aniversario-pericleson-2026@convite.local',
+            'DTSTAMP:20261201T120000Z',
+            'DTSTART:20261218T220000Z',
+            'DTEND:20261219T025900Z',
+            'SUMMARY:Aniversário do Péricleson (22 Anos) 🎉',
+            'DESCRIPTION:Comemoração dos 22 anos do Péricleson!\\nLocal: Sede Sucupira\\nMapa: https://maps.app.goo.gl/Q8AdyjoR3U38HmFMA',
+            'LOCATION:Sede Sucupira - R. Vinte e Um de Abril, 313 - Vila Torres Galvão, Paulista - PE, 53402-370',
+            'STATUS:CONFIRMED',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.setAttribute('download', 'aniversario-pericleson-18-dez.ics');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+
+          showToast('Evento salvo! Abra o arquivo para adicionar à agenda.');
+        } catch (err) {
+          showToast('Erro ao gerar o arquivo de calendário.', 'error');
+        }
+      });
+    }
+
+    /**
+     * 4. Seletor de Presença e Redirecionamento para o WhatsApp
+     */
+    function initRSVPForm() {
+      const optionButtons = document.querySelectorAll('.attendance-btn');
+      const form = document.getElementById('rsvp-form');
+      const nameInput = document.getElementById('guest-name');
+      const noteInput = document.getElementById('guest-note');
+      let selectedStatus = 'Vou sozinho(a)';
+
+      optionButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          optionButtons.forEach((b) => {
+            b.classList.remove('active', 'bg-gold-500/20', 'border-gold-400', 'text-white');
+            b.classList.add('bg-navy-950/80', 'border-white/10', 'text-slate-300');
+            const dot = b.querySelector('span:first-child');
+            dot.classList.remove('bg-gold-400');
+            dot.classList.add('bg-slate-500');
+          });
+
+          btn.classList.add('active', 'bg-gold-500/20', 'border-gold-400', 'text-white');
+          btn.classList.remove('bg-navy-950/80', 'border-white/10', 'text-slate-300');
+          const activeDot = btn.querySelector('span:first-child');
+          activeDot.classList.remove('bg-slate-500');
+          activeDot.classList.add('bg-gold-400');
+
+          selectedStatus = btn.getAttribute('data-value');
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const guestName = nameInput.value.trim();
+        const guestNote = noteInput.value.trim();
+
+        if (!guestName) {
+          nameInput.focus();
+          nameInput.classList.add('border-rose-400');
+          showToast('Por favor, digite seu nome antes de confirmar.', 'error');
+          setTimeout(() => nameInput.classList.remove('border-rose-400'), 2500);
+          return;
+        }
+
+        const isGoing = !selectedStatus.toLowerCase().includes('não poderei');
+        const headerEmoji = isGoing ? '🎉' : '🙏';
+
+        let messageLines = [
+          `Olá, Péricleson! ${headerEmoji}`,
+          `Estou respondendo ao convite do seu *Aniversário de 22 Anos* (18/12 às 19h):`,
+          ``,
+          `👤 *Nome:* ${guestName}`,
+          `📌 *Resposta:* ${selectedStatus}`
+        ];
+
+        if (guestNote) {
+          messageLines.push(`💬 *Recado:* ${guestNote}`);
+        }
+
+        const encodedText = encodeURIComponent(messageLines.join('\n'));
+        const whatsappUrl = `https://wa.me/${EVENT_CONFIG.phone}?text=${encodedText}`;
+
+        showToast('Abrindo o WhatsApp para enviar sua confirmação...');
+        setTimeout(() => {
+          window.location.href = whatsappUrl;
+        }, 350);
+      });
+    }
+
+    /**
+     * 5. Partículas Douradas Sutis no Fundo (Canvas Responsivo)
+     */
+    function initParticles() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particles = Array.from({ length: 28 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.8,
+        vy: Math.random() * 0.45 + 0.15,
+        vx: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.55 + 0.15
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.y += p.vy;
+          p.x += p.vx;
+          if (p.y > height) {
+            p.y = -5;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width) p.x = 0;
+          if (p.x < 0) p.x = width;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(251, 191, 36, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    window.addEventListener('load', () => {
+      initCountdown();
+      initCopyAddress();
+      initCalendarDownload();
+      initRSVPForm();
+      initParticles();
+    });
+  </script>
+</body>
+</html>
